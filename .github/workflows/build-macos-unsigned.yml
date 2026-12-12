@@ -24,7 +24,7 @@ jobs:
           cache: pnpm
 
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        run: pnpm install --frozen-lockfile --cpu=current,x64,arm64
 
       - name: Install mobile dependencies
         uses: ./.github/actions/install-mobile-dependencies

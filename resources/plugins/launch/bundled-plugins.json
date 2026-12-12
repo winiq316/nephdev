@@ -4,12 +4,12 @@
     {
       "pluginKey": "nephdev.nephdev-github-vscode-theme",
       "path": "nephdev.nephdev-github-vscode-theme",
-      "contentHash": "7e17af8557dd0163ee0bc74aca3a6eb227f00bdd4b2ca04a68d78d891a24afb3"
+      "contentHash": "61bb2e3d22aaf2c0cefbfb768ff98c0623f80935867cf8d44484d5f4a6fe19b5"
     },
     {
       "pluginKey": "nephdev.nephdev-vscode-default-themes",
       "path": "nephdev.nephdev-vscode-default-themes",
-      "contentHash": "ce11b29f4c21bedeaa3613e7ce9c4a6863f800e6945754ad1e36d04e24991139"
+      "contentHash": "7b102aeec1f725b5ef41db40a02da016763a2941bc57d7d1b8687c620b5b07f8"
     }
   ]
 }

@@ -33,7 +33,9 @@ jobs:
         run: pnpm run build:desktop && pnpm run build:native && pnpm run ensure:electron-runtime
 
       - name: Package macOS app (arm64, unsigned)
-        run: pnpm exec electron-builder --config config/electron-builder.config.cjs --mac --arm64 --publish never
+        run: pnpm exec electron-builder --config config/electron-builder.config.cjs --mac --publish never
+        env:
+          NEPHDEV_MAC_ARCH: arm64
 
       - name: Upload DMG and ZIP
         uses: actions/upload-artifact@v4

@@ -185,6 +185,9 @@ const extraMetadata = buildElectronBuilderExtraMetadata({
 // Separate dev-channel repos: 24 hourly tags/day would evict stable/RC from the ten-entry release feed; isolate adhoc from hourly subscribers too.
 const devChannelRepo = isHourlyChannel ? 'nephdev-hourly' : isAdhocChannel ? 'nephdev-adhoc' : null
 const appId = 'com.nephdev.nephdev'
+// Forks can build a single architecture (e.g. arm64 on Apple Silicon CI) without the cross-arch
+// Rosetta boot test that fails on GitHub-hosted arm64 runners.
+const macTargetArchs = process.env.NEPHDEV_MAC_ARCH ? [process.env.NEPHDEV_MAC_ARCH] : ['x64', 'arm64']
 const featureWallResources = {
   from: 'resources/onboarding/feature-wall',
   to: 'onboarding/feature-wall'
@@ -1004,11 +1007,11 @@ module.exports = {
     target: [
       {
         target: 'dmg',
-        arch: ['x64', 'arm64']
+        arch: macTargetArchs
       },
       {
         target: 'zip',
-        arch: ['x64', 'arm64']
+        arch: macTargetArchs
       }
     ]
   },

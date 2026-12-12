@@ -1,0 +1,4 @@
+{
+  "extends": "./.nephdev/types/tsconfig.json",
+  "include": ["src"]
+}

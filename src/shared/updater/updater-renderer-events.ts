@@ -1,0 +1,5 @@
+export const NEPHDEV_UPDATER_QUIT_AND_INSTALL_STARTED_EVENT = 'nephdev:updater-quit-and-install-started'
+export const NEPHDEV_UPDATER_QUIT_AND_INSTALL_ABORTED_EVENT = 'nephdev:updater-quit-and-install-aborted'
+export const NEPHDEV_AUTOMATIC_UPDATE_PREPARE_EVENT = 'nephdev:automatic-update-prepare'
+export const NEPHDEV_APP_RESTART_STARTED_EVENT = 'nephdev:app-restart-started'
+export const NEPHDEV_APP_RESTART_ABORTED_EVENT = 'nephdev:app-restart-aborted'

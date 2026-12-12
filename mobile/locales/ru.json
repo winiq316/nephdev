@@ -1,0 +1,9 @@
+{
+  "ios": {
+    "NSCameraUsageDescription": "Разрешите NephDev использовать камеру для сканирования QR-кодов.",
+    "NSLocalNetworkUsageDescription": "NephDev подключается к настольному приложению в вашей локальной сети.",
+    "NSMicrophoneUsageDescription": "Разрешите NephDev использовать микрофон для голосовой диктовки. Речь распознаётся на этом телефоне или на связанном компьютере.",
+    "NSPhotoLibraryAddUsageDescription": "Разрешите NephDev сохранять изображения из ваших сессий в Фото.",
+    "NSPhotoLibraryUsageDescription": "Разрешите NephDev прикреплять фотографии из медиатеки к сессии терминала на связанном компьютере."
+  }
+}

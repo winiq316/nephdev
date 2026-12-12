@@ -1,0 +1,10 @@
+export const NEPHDEV_EDITOR_SAVE_DIRTY_FILES_EVENT = 'nephdev:editor-save-dirty-files'
+export const NEPHDEV_EDITOR_PREPARE_HOT_EXIT_EVENT = 'nephdev:editor-prepare-hot-exit'
+
+export type EditorSaveDirtyFilesDetail = {
+  claim: () => void
+  resolve: () => void
+  reject: (message: string) => void
+}
+
+export type EditorPrepareHotExitDetail = EditorSaveDirtyFilesDetail

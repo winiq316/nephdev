@@ -1,0 +1,35 @@
+import { NEPHDEV_AGENT_SESSION_ID_ENV } from '../../../../shared/agent-session/lifecycle/launch/agent-session-caller-env'
+import { CLAUDE_HOOK_PLUGIN_DIR_ENV } from '../../../../shared/agent-hook-listener/providers/claude/claude-hook-plugin'
+import { NEPHDEV_STRUCTURED_SESSION_ENV } from '../../../../shared/agent-launch/environment/structured-session-marker'
+import {
+  NEPHDEV_SCRUB_SAFE_LAUNCH_ENV,
+  NEPHDEV_SCRUB_SAFE_PANE_ENV
+} from '../../../../shared/agent-hook-listener/transport/agent-hook-scrub-safe-env'
+
+export const AGENT_HOOK_RUNTIME_ENV_KEYS = [
+  'NEPHDEV_AGENT_HOOK_PORT',
+  'NEPHDEV_AGENT_HOOK_TOKEN',
+  'NEPHDEV_AGENT_HOOK_ENV',
+  'NEPHDEV_AGENT_HOOK_VERSION',
+  'NEPHDEV_AGENT_HOOK_TRANSPORT',
+  'NEPHDEV_AGENT_HOOK_ENDPOINT',
+  CLAUDE_HOOK_PLUGIN_DIR_ENV,
+  // Remove the reverted inherited path still present in older PTYs (#2778).
+  'NEPHDEV_CLAUDE_AGENT_STATUS_SETTINGS'
+] as const
+
+export const AGENT_PANE_HOOK_ENV_KEYS = [
+  'NEPHDEV_PANE_KEY',
+  'NEPHDEV_TAB_ID',
+  'NEPHDEV_WORKTREE_ID',
+  'NEPHDEV_AGENT_LAUNCH_TOKEN',
+  NEPHDEV_SCRUB_SAFE_PANE_ENV,
+  NEPHDEV_SCRUB_SAFE_LAUNCH_ENV,
+  ...AGENT_HOOK_RUNTIME_ENV_KEYS
+] as const
+
+// Inherited structured-session IDs would make every pane claim the parent orchestration caller.
+export const NEPHDEV_AGENT_SESSION_CALLER_ENV_KEYS = [
+  NEPHDEV_AGENT_SESSION_ID_ENV,
+  NEPHDEV_STRUCTURED_SESSION_ENV
+] as const

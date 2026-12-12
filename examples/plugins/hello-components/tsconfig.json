@@ -1,0 +1,20 @@
+{
+  "compilerOptions": {
+    "strict": true,
+    "noEmit": true,
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "jsxImportSource": "nephdev",
+    "lib": ["ES2022", "DOM"],
+    "skipLibCheck": false
+  },
+  "files": [
+    "../../../resources/plugins/declarative/nephdev.d.ts",
+    "../../../resources/plugins/declarative/nephdev-components.d.ts",
+    "../../../resources/plugins/declarative/nephdev-components-layout.d.ts",
+    "../../../resources/plugins/declarative/nephdev-components-data.d.ts",
+    "src/panel.tsx"
+  ]
+}

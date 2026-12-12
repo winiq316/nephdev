@@ -1,0 +1,16 @@
+{
+  "name": "NephDev Official Plugins",
+  "owner": "nephdev",
+  "plugins": [
+    {
+      "id": "nephdev.nephdev-multipass-recipes",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/nephdev/nephdev-multipass-recipes.git",
+        "ref": "v1.0.0"
+      },
+      "description": "A reviewed starter lifecycle for disposable Multipass workspaces.",
+      "categories": ["vm-recipes", "official"]
+    }
+  ]
+}

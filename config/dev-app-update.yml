@@ -1,0 +1,4 @@
+provider: github
+owner: nephdev
+repo: nephdev
+updaterCacheDirName: nephdev-updater

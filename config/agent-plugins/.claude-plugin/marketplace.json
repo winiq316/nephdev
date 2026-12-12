@@ -1,0 +1,12 @@
+{
+  "name": "nephdev-agent-plugins",
+  "owner": { "name": "NephDev" },
+  "description": "Repository-local plugins for coding agents working in NephDev",
+  "plugins": [
+    {
+      "name": "nephdev-typescript",
+      "source": "./nephdev-typescript",
+      "description": "TypeScript 7 diagnostics and code navigation from the repo's own compiler"
+    }
+  ]
+}

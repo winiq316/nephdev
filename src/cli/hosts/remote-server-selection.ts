@@ -1,0 +1,40 @@
+import { quoteCliCommandArgument } from '../arguments/shell-command-quote'
+import { isLocalEnvironmentSelector } from './local-environment-selector'
+
+/** How this invocation chose a paired server: `label` names it, `flag` repeats it (absent when inherited from the environment). */
+export type RemoteServerSelection = { label: string; flag?: string }
+
+export function describeRemoteServerSelection(
+  flags: ReadonlyMap<string, string | boolean>,
+  env: NodeJS.ProcessEnv = process.env
+): RemoteServerSelection | undefined {
+  const environment = flags.get('environment')
+  if (typeof environment === 'string') {
+    const selector: unknown = environment
+    // An explicit local route suppresses ambient NEPHDEV_ENVIRONMENT and pairing codes.
+    const flag = `--environment ${quoteCliCommandArgument(environment)}`
+    return isLocalEnvironmentSelector(selector) ? undefined : { label: flag, flag }
+  }
+  if (flags.has('pairing-code')) {
+    // Never echo a pairing code into output an agent may log.
+    return { label: '--pairing-code', flag: '--pairing-code <same code>' }
+  }
+  // Checked before --host: the CLI rewrites an NEPHDEV_ENVIRONMENT selection into --host runtime:<id>.
+  const ambientEnvironment = env.NEPHDEV_ENVIRONMENT?.trim()
+  if (ambientEnvironment) {
+    return { label: `NEPHDEV_ENVIRONMENT=${ambientEnvironment}` }
+  }
+  // An explicit runtime host suppresses ambient pairing codes; its id is also an --environment selector.
+  const host = flags.get('host')
+  if (typeof host === 'string' && host.startsWith('runtime:')) {
+    const environmentId = host.slice('runtime:'.length)
+    return {
+      label: `--host ${host}`,
+      flag: `--environment ${quoteCliCommandArgument(environmentId)}`
+    }
+  }
+  // Same precedence as RuntimeClient: an empty NEPHDEV_PAIRING_CODE still wins and means local.
+  const ambientPairing =
+    env.NEPHDEV_PAIRING_CODE !== undefined ? 'NEPHDEV_PAIRING_CODE' : 'NEPHDEV_REMOTE_PAIRING'
+  return env[ambientPairing]?.trim() ? { label: ambientPairing } : undefined
+}

@@ -1,0 +1,11 @@
+{
+  "extraKnownMarketplaces": {
+    "nephdev-agent-plugins": {
+      "source": { "source": "directory", "path": "./config/agent-plugins" }
+    }
+  },
+  "enabledPlugins": {
+    "nephdev-typescript@nephdev-agent-plugins": true,
+    "typescript-lsp@claude-plugins-official": false
+  }
+}

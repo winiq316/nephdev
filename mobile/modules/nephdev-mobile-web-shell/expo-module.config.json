@@ -1,0 +1,9 @@
+{
+  "platforms": ["ios", "android"],
+  "ios": {
+    "modules": ["NephdevMobileWebShellModule"]
+  },
+  "android": {
+    "modules": ["expo.modules.nephdevmobilewebshell.NephdevMobileWebShellModule"]
+  }
+}

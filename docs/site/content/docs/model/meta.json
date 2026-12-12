@@ -1,0 +1,14 @@
+{
+  "title": "The NephDev Model",
+  "defaultOpen": true,
+  "pages": [
+    "worktrees",
+    "multi-repo-projects",
+    "nephdev-yaml",
+    "secrets-and-environment",
+    "tabs-panes-splits",
+    "agents-sessions",
+    "session-restore",
+    "quick-open"
+  ]
+}

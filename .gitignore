@@ -25,6 +25,7 @@ out/
 release/
 !config/scripts/release/
 !src/main/runtime/orchestration/terminal-authority/release/
+!src/main/runtime/rpc/methods/orchestration/worker/release/
 native/**/.build/
 native/windows-cli-launcher/target/
 native/windows-agent-hook/target/
@@ -109,6 +110,14 @@ docs/**
 !docs/mobile-terminal-shortcut-bar.md
 !docs/connectors/
 !docs/connectors/**
+!docs/reference/
+!docs/reference/**
+!docs/relay-region-correction/
+!docs/relay-region-correction/**
+!docs/schemas/
+!docs/schemas/**
+!docs/telemetry/
+!docs/telemetry/**
 
 .stably/*
 !.stably/docs/

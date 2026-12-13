@@ -35,8 +35,10 @@ import {
   buildAgentSessionContinuationPrompt,
   hasFullAgentSessionContext,
   type AgentSessionContinuationContextMode,
+  type AgentSessionContinuationIntent,
   type AgentSessionContinuationRequest
 } from '../../../../shared/agent-session/conversation-context/agent-session-continuation'
+import { AgentSessionHandoffExtras } from './AgentSessionHandoffExtras'
 import { launchAgentSessionContinuation } from '@/lib/agent-session/launch/continuation/launch-agent-session-continuation'
 import { useAppStore } from '@/store'
 import { buildDefaultAgentSettingsUpdate } from '../../../../shared/agent-launch/choices/default-agent-settings'
@@ -88,6 +90,8 @@ export function AgentSessionContinuationDialog({
     request: AgentSessionContinuationRequest | null
     mode: AgentSessionContinuationContextMode
   } | null>(null)
+  const [handoffIntent, setHandoffIntent] = useState<AgentSessionContinuationIntent>('continue')
+  const [handoffNote, setHandoffNote] = useState('')
   // One start's own token: a closed or reopened dialog no longer waits on a start it left behind.
   const [startingFor, setStartingFor] = useState<{
     request: AgentSessionContinuationRequest
@@ -98,6 +102,12 @@ export function AgentSessionContinuationDialog({
     }
     if (contextPick) {
       setContextPick(null)
+    }
+    if (handoffIntent !== 'continue') {
+      setHandoffIntent('continue')
+    }
+    if (handoffNote !== '') {
+      setHandoffNote('')
     }
     if (startingFor) {
       setStartingFor(null)
@@ -207,7 +217,17 @@ export function AgentSessionContinuationDialog({
     ) {
       return
     }
-    const prompt = buildAgentSessionContinuationPrompt(request.source, contextMode)
+    const combinedMemory = [request.source.sharedMemoryContext?.trim(), handoffNote.trim()]
+      .filter(Boolean)
+      .join('\n\n')
+    const prompt = buildAgentSessionContinuationPrompt(
+      {
+        ...request.source,
+        handoffIntent,
+        ...(combinedMemory ? { sharedMemoryContext: combinedMemory } : {})
+      },
+      contextMode
+    )
     if (!prompt) {
       return
     }
@@ -378,6 +398,14 @@ export function AgentSessionContinuationDialog({
             </p>
           ) : null}
         </div>
+
+        <AgentSessionHandoffExtras
+          disabled={controlsDisabled}
+          intent={handoffIntent}
+          note={handoffNote}
+          onIntentChange={setHandoffIntent}
+          onNoteChange={setHandoffNote}
+        />
 
         <DialogFooter>
           <DialogCancel>{t('components.native-chat.question.cancel', 'Cancel')}</DialogCancel>

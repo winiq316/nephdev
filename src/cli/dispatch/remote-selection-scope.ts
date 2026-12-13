@@ -17,6 +17,7 @@ export function ignoresRemoteSelection(commandPath: readonly string[]): boolean 
     commandPath[0] === 'vm' ||
     commandPath[0] === 'agent-context' ||
     commandPath[0] === 'profile' ||
+    commandPath[0] === 'memory' ||
     // Authoring works on local files; the handler refuses explicit remote flags.
     (commandPath[0] === 'plugin' &&
       ['create', 'validate', 'inspect'].includes(commandPath[1] ?? '')) ||

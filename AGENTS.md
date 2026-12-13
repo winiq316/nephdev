@@ -1,3 +1,11 @@
+# Mandatory Pre-Execution Confirmation
+
+- Before executing any prompt or modifying files, ALWAYS present to the user first:
+  1. **What you understood** about the request and requirements.
+  2. **Your suggestions and recommendations**.
+  3. **How you will execute the change**.
+- Wait for the user's explicit permission before making any modifications (unless they already said "proceed", "yes", or "go ahead" for that exact plan).
+
 # Never steal focus
 
 - Run tests and agent-launched apps with `NEPHDEV_BACKGROUND_LAUNCH=1`. Never show, focus or activate windows on the user's desktop; use CDP screenshots of hidden renderers.

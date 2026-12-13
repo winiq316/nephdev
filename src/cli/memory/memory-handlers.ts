@@ -6,7 +6,7 @@ import {
   readWorkspaceMemory,
   saveProjectMemoryNotes,
   saveWorkspaceCheckpoint
-} from '../../main/workspace-memory/workspace-memory-storage'
+} from '../../shared/workspace-memory/workspace-memory-storage'
 import {
   formatWorkspaceMemoryForPrompt,
   formatWorkspaceMemoryMarkdown

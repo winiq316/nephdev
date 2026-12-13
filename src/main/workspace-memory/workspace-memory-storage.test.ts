@@ -8,7 +8,7 @@ import {
   readWorkspaceMemoryPromptContext,
   saveProjectMemoryNotes,
   saveWorkspaceCheckpoint
-} from './workspace-memory-storage'
+} from '../../shared/workspace-memory/workspace-memory-storage'
 import { buildAgentSessionContinuationPrompt } from '../../shared/agent-session/conversation-context/agent-session-continuation'
 
 const tempDirs: string[] = []

@@ -16,7 +16,7 @@ import {
   type ProjectSharedMemory,
   type WorkspaceCheckpointPatch,
   type WorkspaceTaskMemory
-} from '../../shared/workspace-memory/workspace-memory-model'
+} from './workspace-memory-model'
 
 const execFileAsync = promisify(execFile)
 

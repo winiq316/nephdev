@@ -12,7 +12,7 @@ import { isCursorAcpSessionRow } from '../../shared/ai-vault/session-display/cur
 import {
   readWorkspaceMemoryPromptContext,
   saveWorkspaceCheckpoint
-} from '../workspace-memory/workspace-memory-storage'
+} from '../../shared/workspace-memory/workspace-memory-storage'
 
 /** Desktop's History hand-off prompt for a client that shows the row but should not carry the builder. */
 export async function prepareAiVaultSessionHandoffPrompts(
